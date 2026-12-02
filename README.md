@@ -2,7 +2,7 @@
 
 Run [Ollama](https://github.com/ollama/ollama), the self-hosted LLM server, on Railway. Your own private LLM API instead of the OpenAI API: run open models such as Qwen, Gemma, Llama and DeepSeek on CPU, for chat, embeddings and the OpenAI-compatible `/v1` API, behind an API key.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/DRAFT_CODE?utm_medium=integration&utm_source=template&utm_campaign=ollama)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/Gqjl-M?utm_medium=integration&utm_source=template&utm_campaign=ollama)
 
 ## What you get
 
