@@ -2,6 +2,8 @@
 
 Ollama is a self-hosted server for open large language models. Run Qwen, Gemma, Llama, DeepSeek and other open models on your own server, and call them through Ollama's API or an OpenAI-compatible `/v1` API. Use it in place of the OpenAI API for chat and embeddings, with no per-token bill and no data leaving your server.
 
+![Ollama](https://github.com/ollama/ollama/assets/3325447/0d0b44e2-8f4a-4e99-9b52-a5c1c741c8f7)
+
 ## About Hosting Ollama
 
 This template runs the official Ollama build on CPU in one Railway service, with models on a volume. It keeps only the CPU parts of the upstream image, which drops most of its 3.4 GB.
