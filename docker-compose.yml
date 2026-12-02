@@ -1,0 +1,18 @@
+# Local copy of the Railway setup: Ollama behind its API key, with a volume.
+# Used by scripts/smoke-test.sh. The values below are for local testing only.
+name: ollama-smoke
+
+services:
+  ollama:
+    build: .
+    image: ollama-smoke:latest
+    ports:
+      - "${SMOKE_PORT:-39500}:8080"
+    environment:
+      API_KEY: ${SMOKE_API_KEY-smoke-api-key-at-least-16}
+      MODELS: ${SMOKE_MODELS-smollm2:135m}
+    volumes:
+      - data:/data
+
+volumes:
+  data:

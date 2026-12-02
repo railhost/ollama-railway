@@ -1,0 +1,36 @@
+# Puts Ollama's API behind a key. Ollama itself listens on 127.0.0.1:11434
+# and has no login; this is the only port the outside world can reach.
+#
+# /health answers without the key, for Railway's healthcheck. Every other path
+# needs "Authorization: Bearer <API_KEY>", the header OpenAI clients send.
+# {$API_KEY} and {$PORT} are read from the environment when Caddy starts.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:{$PORT:8080} {
+	# Ollama only answers requests addressed to localhost when it listens there.
+	handle /health {
+		rewrite * /
+		reverse_proxy 127.0.0.1:11434 {
+			header_up Host {upstream_hostport}
+		}
+	}
+
+	@authorized header Authorization "Bearer {$API_KEY}"
+	handle @authorized {
+		# Streams tokens as they come and lets slow CPU answers finish.
+		reverse_proxy 127.0.0.1:11434 {
+			header_up Host {upstream_hostport}
+			header_up -Authorization
+			flush_interval -1
+		}
+	}
+
+	handle {
+		header WWW-Authenticate "Bearer"
+		respond "Unauthorized: send the header Authorization: Bearer <API_KEY>" 401
+	}
+}

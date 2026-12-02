@@ -1,0 +1,42 @@
+{
+  "name": "Ollama | Self-Hosted LLM API (OpenAI API Alternative)",
+  "description": "Run open LLMs on CPU behind an API key: chat, embeddings, OpenAI-style API",
+  "category": "AI/ML",
+  "icon": "https://raw.githubusercontent.com/ollama/ollama/8ae8acb81afba9c3c67adf08190964eb7d1207ef/docs/images/logo.png",
+  "services": {
+    "3b4d6773-afd6-464a-9ea8-9cf784792e1a": {
+      "name": "Ollama",
+      "source": {
+        "repo": "railhost/ollama-railway",
+        "branch": "main"
+      },
+      "deploy": {
+        "healthcheckPath": "/health"
+      },
+      "variables": {
+        "API_KEY": {
+          "defaultValue": "${{secret(48)}}",
+          "description": "Every request must send the header Authorization: Bearer <API_KEY>. OpenAI clients send it when you set this as their API key.",
+          "isOptional": false
+        },
+        "MODELS": {
+          "defaultValue": "qwen3:1.7b",
+          "description": "Models to pull on boot, separated by commas, such as qwen3:1.7b,nomic-embed-text. Models already on the volume are kept. Names come from ollama.com/library.",
+          "isOptional": true
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8080": {
+            "port": 8080
+          }
+        }
+      },
+      "volumeMounts": {
+        "3b4d6773-afd6-464a-9ea8-9cf784792e1a": {
+          "mountPath": "/data"
+        }
+      }
+    }
+  }
+}

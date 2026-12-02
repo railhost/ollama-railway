@@ -1,0 +1,6 @@
+.git
+.github
+*.md
+scripts
+docker-compose.yml
+railway-template.json
