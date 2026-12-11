@@ -7,7 +7,7 @@
 # Ollama has no login of its own, so it listens on localhost only. Caddy sits in
 # front on $PORT and lets a request through only with the API key
 # (Caddyfile). docker-entrypoint.sh runs both and pulls the starting models.
-ARG OLLAMA_VERSION=0.40.21
+ARG OLLAMA_VERSION=0.40.22
 ARG CADDY_VERSION=2.11.9
 
 FROM ollama/ollama:${OLLAMA_VERSION} AS ollama
